@@ -7,6 +7,12 @@ interface Props {
 }
 
 const { title, activePage } = Astro.props;
+
+const nombresRuta: Record<Props['activePage'], string> = {
+  inicio: 'Inicio',
+  menu: 'Menú',
+  contacto: 'Reservas',
+};
 ---
 
 <!DOCTYPE html>
@@ -46,6 +52,20 @@ const { title, activePage } = Astro.props;
       </div>
     </header>
 
+    <nav class="container breadcrumbs" aria-label="Migas de pan">
+      <ol>
+        {activePage === 'inicio' ? (
+          <li aria-current="page">Inicio</li>
+        ) : (
+          <>
+            <li><a href="/">Inicio</a></li>
+            <li class="sep" aria-hidden="true">/</li>
+            <li aria-current="page">{nombresRuta[activePage]}</li>
+          </>
+        )}
+      </ol>
+    </nav>
+
     <main class="container">
       <slot />
     </main>
@@ -58,3 +78,41 @@ const { title, activePage } = Astro.props;
   </body>
 </html>
 
+<style>
+  .breadcrumbs {
+    margin-top: 1rem;
+    margin-bottom: -0.5rem;
+  }
+
+  .breadcrumbs ol {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.45rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.4rem 0.85rem;
+    font-size: 0.88rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-radius: 6px;
+  }
+
+  .breadcrumbs a {
+    color: #f59e0b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumbs .sep {
+    opacity: 0.55;
+  }
+
+  .breadcrumbs li[aria-current="page"] {
+    opacity: 0.9;
+    font-weight: 500;
+  }
+</style>

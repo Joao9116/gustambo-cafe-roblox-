@@ -1,0 +1,59 @@
+---
+interface Props {
+  currentPage?: string;
+}
+
+const { currentPage } = Astro.props;
+---
+
+{currentPage && currentPage !== 'Inicio' && (
+  <nav class="breadcrumbs" aria-label="Migas de pan">
+    <ol>
+      <li><a href="/">Inicio</a></li>
+      <li class="separator" aria-hidden="true">/</li>
+      <li aria-current="page">{currentPage}</li>
+    </ol>
+  </nav>
+)}
+
+<style>
+  .breadcrumbs {
+    max-width: 1100px;
+    margin: 1rem auto 0;
+    padding: 0 1.25rem;
+    font-size: 0.9rem;
+  }
+
+  .breadcrumbs ol {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    margin: 0;
+    padding: 0.5rem 0.9rem;
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 8px;
+    width: fit-content;
+  }
+
+  .breadcrumbs a {
+    color: #f59e0b;
+    text-decoration: none;
+    font-weight: 600;
+  }
+
+  .breadcrumbs a:hover {
+    text-decoration: underline;
+  }
+
+  .breadcrumbs .separator {
+    opacity: 0.6;
+  }
+
+  .breadcrumbs li[aria-current="page"] {
+    opacity: 0.85;
+    font-weight: 500;
+  }
+</style>
