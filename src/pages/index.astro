@@ -1,16 +1,83 @@
 ---
+import Layout from '../layouts/Layout.astro';
 ---
 
-<html lang="en">
-	<head>
-		<meta charset="utf-8" />
-		<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-		<link rel="icon" href="/favicon.ico" />
-		<meta name="viewport" content="width=device-width" />
-		<meta name="generator" content={Astro.generator} />
-		<title>Astro</title>
-	</head>
-	<body>
-		<h1>Astro</h1>
-	</body>
-</html>
+<Layout title="Inicio" activePage="inicio">
+  <section class="hero-box">
+    <span class="badge">Servidor Activo</span>
+    <h1 style="font-size: 2.2rem; margin-top: 10px;">Bienvenido a BLOX CAFÉ</h1>
+    <p style="color: var(--text-muted); max-width: 650px; margin-top: 8px;">
+      La cafetería donde cada café, frappé y dona viene con energía de bloque. Explora nuestra carta,
+      arma tu pedido o reserva tu mesa en tres páginas conectadas.
+    </p>
+
+    <div class="hero-actions">
+      <a href="/menu" class="btn-play">▶ Ver Menú</a>
+      <a href="/contacto" class="btn-secondary">Reservar Mesa</a>
+    </div>
+  </section>
+
+  <section>
+    <h2 class="section-title">Especialidades de la Casa</h2>
+    <p class="section-sub">Los favoritos de los jugadores antes de entrar a partida.</p>
+
+    <div class="grid-cards">
+      <article class="card">
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+            alt="Noob Mocha"
+            class="card-img"
+          />
+          <span class="badge">Cafés</span>
+          <h3 style="margin-top: 8px;">Noob Mocha</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Espresso doble, chocolate cremoso y espuma ligera para despertar rápido.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="price-robux">R$ 25</span>
+          <a href="/menu" class="btn-secondary">Pedir</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
+            alt="Studs Frappé"
+            class="card-img"
+          />
+          <span class="badge">Frappés</span>
+          <h3 style="margin-top: 8px;">Studs Frappé</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Batido helado de vainilla y caramelo con chispas crujientes.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="price-robux">R$ 35</span>
+          <a href="/menu" class="btn-secondary">Pedir</a>
+        </div>
+      </article>
+
+      <article class="card">
+        <div>
+          <img
+            src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+            alt="Block Donut"
+            class="card-img"
+          />
+          <span class="badge">Postres</span>
+          <h3 style="margin-top: 8px;">Block Donut</h3>
+          <p style="color: var(--text-muted); font-size: 0.95rem;">
+            Dona glaseada con cobertura colorida al estilo de los bloques clásicos.
+          </p>
+        </div>
+        <div class="card-footer">
+          <span class="price-robux">R$ 20</span>
+          <a href="/menu" class="btn-secondary">Pedir</a>
+        </div>
+      </article>
+    </div>
+  </section>
+</Layout>

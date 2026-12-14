@@ -1,0 +1,174 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Menú" activePage="menu">
+  <h1 class="section-title" style="font-size: 2rem;">Menú de BLOX CAFÉ</h1>
+  <p class="section-sub">Filtra por categoría y suma productos a tu bandeja de pedido.</p>
+
+  <div class="order-bar">
+    <div>
+      <strong>Bandeja actual:</strong>
+      <span id="pedido-resumen" style="color: var(--text-muted);">0 productos (R$ 0)</span>
+    </div>
+    <button type="button" id="btn-limpiar" class="btn-secondary">Limpiar bandeja</button>
+  </div>
+
+  <div class="filter-bar">
+    <button type="button" class="btn-secondary active-filter" data-filter="todos">Todos</button>
+    <button type="button" class="btn-secondary" data-filter="cafe">Cafés</button>
+    <button type="button" class="btn-secondary" data-filter="frappe">Frappés</button>
+    <button type="button" class="btn-secondary" data-filter="postre">Postres</button>
+  </div>
+
+  <div class="grid-cards" id="menu-grid">
+    <article class="card" data-category="cafe">
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1572442388796-11668a67e53d?auto=format&fit=crop&w=600&q=80"
+          alt="Noob Mocha"
+          class="card-img"
+        />
+        <span class="badge">Cafés</span>
+        <h3 style="margin-top: 8px;">Noob Mocha</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Espresso con cacao y leche vaporizada.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price-robux">R$ 25</span>
+        <button type="button" class="btn-play add-item" data-price="25">+ Agregar</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="cafe">
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1510591509098-f4fdc6d0ff04?auto=format&fit=crop&w=600&q=80"
+          alt="Pro Espresso"
+          class="card-img"
+        />
+        <span class="badge">Cafés</span>
+        <h3 style="margin-top: 8px;">Pro Espresso</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Carga intensa para sesiones largas.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price-robux">R$ 18</span>
+        <button type="button" class="btn-play add-item" data-price="18">+ Agregar</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="frappe">
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=600&q=80"
+          alt="Studs Frappé"
+          class="card-img"
+        />
+        <span class="badge">Frappés</span>
+        <h3 style="margin-top: 8px;">Studs Frappé</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Frappé de caramelo con crema batida.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price-robux">R$ 35</span>
+        <button type="button" class="btn-play add-item" data-price="35">+ Agregar</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="frappe">
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1579954115545-a95591f28bfc?auto=format&fit=crop&w=600&q=80"
+          alt="Spawn Berry Shake"
+          class="card-img"
+        />
+        <span class="badge">Frappés</span>
+        <h3 style="margin-top: 8px;">Spawn Berry Shake</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Batido frío de frutos rojos y hielo.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price-robux">R$ 30</span>
+        <button type="button" class="btn-play add-item" data-price="30">+ Agregar</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="postre">
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1551024601-bec78aea704b?auto=format&fit=crop&w=600&q=80"
+          alt="Block Donut"
+          class="card-img"
+        />
+        <span class="badge">Postres</span>
+        <h3 style="margin-top: 8px;">Block Donut</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Dona esponjosa con glaseado dulce.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price-robux">R$ 20</span>
+        <button type="button" class="btn-play add-item" data-price="20">+ Agregar</button>
+      </div>
+    </article>
+
+    <article class="card" data-category="postre">
+      <div>
+        <img
+          src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80"
+          alt="Brick Brownie"
+          class="card-img"
+        />
+        <span class="badge">Postres</span>
+        <h3 style="margin-top: 8px;">Brick Brownie</h3>
+        <p style="color: var(--text-muted); font-size: 0.95rem;">Porción de brownie de chocolate oscuro.</p>
+      </div>
+      <div class="card-footer">
+        <span class="price-robux">R$ 22</span>
+        <button type="button" class="btn-play add-item" data-price="22">+ Agregar</button>
+      </div>
+    </article>
+  </div>
+
+  <script>
+    const filterButtons = document.querySelectorAll('.filter-bar button');
+    const cards = document.querySelectorAll('#menu-grid .card');
+    const addButtons = document.querySelectorAll('.add-item');
+    const resumenEl = document.getElementById('pedido-resumen');
+    const clearBtn = document.getElementById('btn-limpiar');
+
+    let count = 0;
+    let total = 0;
+
+    function updateSummary() {
+      if (resumenEl) {
+        const label = count === 1 ? 'producto' : 'productos';
+        resumenEl.textContent = `${count} ${label} (R$ ${total})`;
+      }
+    }
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        filterButtons.forEach((b) => b.classList.remove('active-filter'));
+        btn.classList.add('active-filter');
+        const category = btn.getAttribute('data-filter');
+
+        cards.forEach((card) => {
+          const cardCat = card.getAttribute('data-category');
+          const show = category === 'todos' || cardCat === category;
+          (card as HTMLElement).style.display = show ? 'flex' : 'none';
+        });
+      });
+    });
+
+    addButtons.forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const price = Number(btn.getAttribute('data-price')) || 0;
+        count += 1;
+        total += price;
+        updateSummary();
+      });
+    });
+
+    clearBtn?.addEventListener('click', () => {
+      count = 0;
+      total = 0;
+      updateSummary();
+    });
+  </script>
+</Layout>

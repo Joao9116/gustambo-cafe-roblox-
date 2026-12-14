@@ -1,0 +1,60 @@
+---
+import '../styles/global.css';
+
+interface Props {
+  title: string;
+  activePage: 'inicio' | 'menu' | 'contacto';
+}
+
+const { title, activePage } = Astro.props;
+---
+
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{title} | BLOX CAFÉ</title>
+  </head>
+  <body>
+    <header class="header">
+      <div class="container nav-bar">
+        <a href="/" class="logo">
+          <span class="logo-block"></span>
+          <span>BLOX CAFÉ</span>
+        </a>
+
+        <nav>
+          <ul class="nav-links">
+            <li>
+              <a href="/" class={activePage === 'inicio' ? 'active' : ''}>
+                Inicio
+              </a>
+            </li>
+            <li>
+              <a href="/menu" class={activePage === 'menu' ? 'active' : ''}>
+                Menú
+              </a>
+            </li>
+            <li>
+              <a href="/contacto" class={activePage === 'contacto' ? 'active' : ''}>
+                Reservas
+              </a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container">
+      <slot />
+    </main>
+
+    <footer class="footer">
+      <div class="container">
+        <p><strong>BLOX CAFÉ</strong></p>
+      </div>
+    </footer>
+  </body>
+</html>
+

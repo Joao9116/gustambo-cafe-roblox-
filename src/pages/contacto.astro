@@ -1,0 +1,55 @@
+---
+import Layout from '../layouts/Layout.astro';
+---
+
+<Layout title="Reservas" activePage="contacto">
+  <h1 class="section-title" style="font-size: 2rem;">Reservas y Contacto</h1>
+  <p class="section-sub">Aparta una mesa o déjanos tu mensaje para el equipo de BLOX CAFÉ.</p>
+
+  <div class="form-box">
+    <form id="reserva-form">
+      <div class="form-group">
+        <label for="nombre">Nombre o usuario</label>
+        <input id="nombre" name="nombre" type="text" placeholder="Ej: Joao" required />
+      </div>
+
+      <div class="form-group">
+        <label for="zona">Zona de la cafetería</label>
+        <select id="zona" name="zona">
+          <option value="Mesa Gamer">Mesa Gamer</option>
+          <option value="Barra de Café">Barra de Café</option>
+          <option value="Terraza Studs">Terraza Studs</option>
+        </select>
+      </div>
+
+      <div class="form-group">
+        <label for="nota">Nota o pedido especial</label>
+        <textarea id="nota" name="nota" rows="3" placeholder="Sin azúcar, mesa para 2..."></textarea>
+      </div>
+
+      <button type="submit" class="btn-play">Confirmar Reserva</button>
+    </form>
+
+    <div id="confirmacion" class="msg-confirm" style="display: none;"></div>
+  </div>
+
+  <script>
+    const form = document.getElementById('reserva-form') as HTMLFormElement | null;
+    const confirmBox = document.getElementById('confirmacion');
+
+    form?.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nombreInput = document.getElementById('nombre') as HTMLInputElement | null;
+      const zonaSelect = document.getElementById('zona') as HTMLSelectElement | null;
+
+      const nombre = nombreInput?.value.trim() || 'Jugador';
+      const zona = zonaSelect?.value || 'Mesa Gamer';
+
+      if (confirmBox) {
+        confirmBox.style.display = 'block';
+        confirmBox.textContent = `¡Reserva registrada para ${nombre} en "${zona}"! Te esperamos en BLOX CAFÉ.`;
+      }
+      form.reset();
+    });
+  </script>
+</Layout>
